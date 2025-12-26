@@ -23,6 +23,10 @@ Where:
 - **\(ExpiryCost_i\)** — Inventory penalty cost (FEFO Logic). Newer batches (longer shelf life) incur higher penalties to prioritize older stock.  
 - **\(Weight_k\)** — Priority weight for attribute \(k\) (e.g., Bitterness has a higher weight than Sweetness due to masking effects).
 
+> **Technical Implementation Note:**
+> To ensure numerical stability for the SCIP solver (avoiding floating-point errors with large currency numbers), all coefficients in the objective function are scaled by a factor of $\alpha = 0.001$.
+> $$Z_{solver} = Z_{actual} \times 0.001$$
+
 ## 3. System of Constraints
 
 ### a. Composition & Inventory Constraints
