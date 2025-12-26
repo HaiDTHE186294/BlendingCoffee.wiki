@@ -18,7 +18,7 @@ The system defines three distinct business strategies:
 | :--- | :--- | :--- |
 | **Mass Market** | Price priority, flavor deviation accepted. | `FlavorTol`: High (±1.5)<br>`PriceTol`: Low |
 | **Balanced** | Optimal trade-off point. | `FlavorTol`: Medium (±0.5)<br>`ExpiryPenalty`: High (Clear Stock) |
-| **Specialty** | Quality is king, price is secondary. | `FlavorTol`: Very Low (±0.1)<br>`Retry`: On |
+| **Specialty** | Quality is king, price is secondary. | `FlavorTol`: Very Low (±0.2)<br>`Retry`: On |
 
 ## 3. Masking Effect
 Based on Sensory Science, Bitterness often masks other flavors.
