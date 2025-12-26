@@ -1,18 +1,30 @@
 # 🔄 Smart Retry Strategy
 
-One of the biggest challenges in optimization is **Infeasibility** when constraints are too tight. The system resolves this using a **Relaxation Loop**.
+The system implements a mode-specific relaxation logic defined in `HybridOptimizer.relaxParams()`. When the initial optimization fails or produces a price exceeding 110% of the target, the system enters a retry loop (Max 3 attempts).
 
-## Processing Flowchart
+## Relaxation Logic by Mode
 
-1.  **Step 1 (Strict Mode):** Run the Solver with standard parameters for the selected Profile.
-2.  **Step 2 (Check Feasibility):**
-    * If a solution is found -> Return result.
-    * If Infeasible -> Proceed to Step 3.
-3.  **Step 3 (Relaxation):**
-    * Automatically relax `PriceTolerance` by an additional 10%.
-    * Relax `FlavorTolerance` by an additional 0.2 points.
-    * Log `Retry Count ++`.
-4.  **Step 4 (Loop):** Return to Step 1 with new parameters. Loop maximum 3 times.
+### 1. Price Optimized (Mass Market)
+*Goal: Force a solution by sacrificing Flavor quality.*
+* **Retry 1:** Relax Flavor Tolerance (+1.0 point).
+* **Retry 2:** Relax Price Tolerance (+5%).
+* **Retry 3:** Reduce Flavor Penalty Weight by 20% (Prioritize cost over taste matching).
 
-## Practical Value
-This feature ensures the system always provides the **Best Possible Suggestion** instead of returning a generic "No formula found" error, saving significant manual testing time for the R&D department.
+### 2. Quality Optimized (Specialty Market)
+*Goal: Maintain quality by sacrificing Budget and Inventory rules.*
+* **Retry 1:** Relax Price Tolerance (+10%).
+* **Retry 2:** Relax Flavor Tolerance slightly (+0.2 point).
+* **Retry 3:** **Deep Relaxation**:
+    * Price Tolerance +20%.
+    * Expiry Penalty reduced by 50% (Allow using fresher beans if needed).
+    * *Evidence:* In the demo, Specialty mode succeeded at **Retry 3** with a price of 176,400 VND (within the +20% buffer of 150,000 VND).
+
+### 3. Balanced Mode
+*Goal: Expand the search space evenly.*
+* **Retry 1:** Relax Flavor (+0.5).
+* **Retry 2:** Relax Price (+5%).
+* **Retry 3:** Relax both significantly.
+
+## Retry Trace Example
+The system returns a `relaxationTrace` string for debugging:
+> "Start: Standard Constraints. Retry #1: Relax Price Tol (+10%). Retry #2: Relax Flavor Tol (+0.2). Retry #3: Relax Price & Expiry."
