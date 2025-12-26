@@ -12,9 +12,7 @@ The Core Engine of the system is built upon **Mixed-Integer Linear Programming (
 
 The system **minimizes** the total cost function $Z$, which comprises Real Cost, Shadow Cost, and Sensory Penalty Cost:
 
-\(\min Z = \sum_{i=1}^{n} (Price_i + ExpiryCost_i) \cdot x_i + \sum_{k \in K} Weight_k \cdot (d_k^+ + d_k^-)\)
-
-
+$$Minimize \ Z = \underbrace{\sum_{i=1}^{n} (Price_i + ExpiryCost_i) \cdot x_i}_{\text{Economics \& Logistics}} + \underbrace{\sum_{k \in K} Weight_k \cdot (d_k^+ + d_k^-)}_{\text{Sensory Quality}}$$
 
 Where:
 * **$Price_i$**: The actual cost of the coffee batch.
