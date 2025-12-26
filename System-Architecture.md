@@ -6,16 +6,23 @@
 * **Solver:** Google OR-Tools (SCIP Backend)
 * **Build Tool:** Gradle
 
-## Data Flow
+## Data Flow & DTOs
 
-1.  **Client (JS):** Sends JSON containing `Inventory` and `Target` to the API.
-2.  **Controller:** Validates data, selects `OptimizerParams` based on Mode.
-3.  **Service (HybridOptimizer):**
-    * **Pre-processing:** Filters out batches with Stock < 0.1kg.
-    * **Modeling:** Initializes variables $x, y$ and MPConstraints.
-    * **Solving:** Calls `solver.solve()`.
-4.  **Native Layer:** Java invokes the C++ SCIP library via JNI.
-5.  **Response:** Returns `BlendingResult` containing Composition and Score.
+1.  **Request (`BlendingRequest.java`):**
+    * `batches`: List of `CoffeeBatch` (includes `daysToExpiry`).
+    * `target`: `BlendingTarget` (includes `OptimizationMode`, `minRatio`).
+    * `params`: `OptimizerParams` (Weights & Tolerances).
+
+2.  **Processing (`HybridOptimizer.java`):**
+    * **Pre-filtering:** Batches with `stock > 0.1` are selected.
+    * **Auto-Tuning:** If default params are used, the system auto-selects the Profile based on `target.mode`.
+    * **Solving:** Executes SCIP Solver with `TimeLimit` defined in params.
+
+3.  **Response (`BlendingResult.java`):**
+    * `composition`: Map<String, Double> (The recipe).
+    * `retryCount`: Number of retries performed.
+    * `relaxationTrace`: Log of constraints relaxed.
+    * `similarityScore`: Calculated as $100 - (\frac{TotalDeviation}{TotalTarget} \times 100)$.
 
 ## Class Diagram (Summary)
 
