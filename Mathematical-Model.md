@@ -5,9 +5,14 @@ The blending problem is modeled as follows:
 
 ## 1. Decision Variables
 
-- **\(x_i\)** *(Continuous)* — Percentage proportion of batch \(i\) in the final formula \((0.0 \le x_i \le 1.0)\).
-- **\(y_i\)** *(Binary)* — Binary variable; \(y_i = 1\) if batch \(i\) is selected, otherwise \(y_i = 0\).
-- **\(d_k^+, d_k^-\)** *(Continuous)* — Slack variables representing the positive/negative deviation of sensory attribute \(k\) from the target.
+x_i (Continuous) — Percentage proportion of batch i in the final formula (0.0 ≤ x_i ≤ 1.0).
+​
+
+y_i (Binary) — Binary variable; y_i = 1 if batch i is selected, otherwise y_i = 0.
+​
+
+d_k⁺, d_k⁻ (Continuous) — Slack variables representing the positive/negative deviation of sensory attribute k from the target.
+​
 
 ## 2. Objective Function
 
